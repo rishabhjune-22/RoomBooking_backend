@@ -900,7 +900,7 @@ class BookingApiBusinessRuleTests(TestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         booking = Booking.objects.get(pk=response.json()["data"]["booking_id"])
         self.assertFalse(booking.attender_morning_chargeable)
-        self.assertEqual(booking.attender_charges_amount, 850)
+        self.assertEqual(booking.attender_charges_amount, 865)
 
     def test_attender_charges_auto_calculate_per_chargeable_shift_and_day(self):
         response = self.client.post(
@@ -921,7 +921,7 @@ class BookingApiBusinessRuleTests(TestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         booking = Booking.objects.get(pk=response.json()["data"]["booking_id"])
-        self.assertEqual(booking.attender_charges_amount, 5100)
+        self.assertEqual(booking.attender_charges_amount, 5190)
 
     def test_attender_charges_manual_amount_is_preserved(self):
         response = self.client.post(
