@@ -9,7 +9,7 @@ const STORAGE_KEYS = {
 };
 
 const BOOKING_VIEW_MODES = new Set(["cards", "sheet", "charge_sheet"]);
-const ATTENDER_CHARGE_PER_SHIFT = 850;
+const ATTENDER_CHARGE_PER_SHIFT = 865;
 const ROOM_CHARGE_RATES = {
     Gamma: { attached: 1500, nonAttached: 1300 },
     Beta: { attached: 1000, nonAttached: 800 },
@@ -4268,7 +4268,7 @@ function adminBookingFormHtml(source = {}, context = "booking") {
 
             <div class="form-section-title">Attender Requirement (Optional)</div>
             <label class="check-row"><input id="admin-attender" type="checkbox" ${source.attender_required ? "checked" : ""}> Attender required (Optional)</label>
-            <div class="field-row"><label>Shift(s) * (if attender required) - Attender charges Rs 850 per chargeable shift per day</label></div>
+            <div class="field-row"><label>Shift(s) * (if attender required) - Attender charges Rs 865 per chargeable shift per day</label></div>
             <div class="two-col">
                 <label class="check-row"><input id="admin-morning" type="checkbox" ${source.attender_morning_shift ? "checked" : ""}> Morning shift (7 AM - 3 PM)</label>
                 <label class="check-row"><input id="admin-evening" type="checkbox" ${source.attender_evening_shift ? "checked" : ""}> Evening shift (3 PM - 11 PM)</label>
@@ -4286,7 +4286,7 @@ function adminBookingFormHtml(source = {}, context = "booking") {
                     <option value="waived_off" ${source.room_charges_status === "waived_off" ? "selected" : ""}>Waived Off</option>
                 </select></div>
                 <div class="field-row"><label for="admin-room-charge-amount">Room charges amount * (auto-filled, editable)</label><input id="admin-room-charge-amount" type="number" min="0" step="0.01" value="${htmlValue(source.room_charges_amount || 0)}"></div>
-                <div class="field-row"><label for="admin-attender-charge-status">Attender charges (Rs 850 per chargeable shift per day) (Optional)</label><select id="admin-attender-charge-status">
+                <div class="field-row"><label for="admin-attender-charge-status">Attender charges (Rs 865 per chargeable shift per day) (Optional)</label><select id="admin-attender-charge-status">
                     <option value="no" ${(source.attender_charges_status || "no") === "no" ? "selected" : ""}>No</option>
                     <option value="yes" ${source.attender_charges_status === "yes" ? "selected" : ""}>Yes</option>
                     <option value="waived_off" ${source.attender_charges_status === "waived_off" ? "selected" : ""}>Waived Off</option>
@@ -5713,7 +5713,7 @@ async function openRequestForm(existing = null) {
                         <div class="form-card-icon">${moonIconSvg()}</div>
                         <div class="form-card-title-wrap">
                             <h4>Attender requirement</h4>
-                            <small>Optional — attender charges Rs 850 per chargeable shift per day.</small>
+                            <small>Optional — attender charges Rs 865 per chargeable shift per day.</small>
                         </div>
                     </div>
                     <div class="attender-stack">

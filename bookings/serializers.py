@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 PHONE_ALLOWED_RE = re.compile(r"^\+?[0-9][0-9\s().-]*$")
 PHONE_DIGIT_RE = re.compile(r"\d")
-ATTENDER_CHARGE_PER_SHIFT = Decimal("850")
+ATTENDER_CHARGE_PER_SHIFT = Decimal("865")
 INDIA_TZ = ZoneInfo("Asia/Kolkata")
 ROOM_CHARGE_RATES = {
     ("Gamma", True): Decimal("1500"),
